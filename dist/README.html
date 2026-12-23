@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Readme | Teknik Notlar</title>
+  <style>body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 18px; line-height: 1.65; color: #1f2937; }
+header.site-header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 28px; }
+header.site-header a { text-decoration: none; color: #111827; font-weight: 700; font-size: 1.25rem; }
+article.post-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+.meta { color: #6b7280; font-size: 0.9rem; margin-bottom: 8px; }
+.tag { display: inline-block; background: #f3f4f6; color: #374151; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; margin-right: 6px; }
+pre { background: #111827; color: #f9fafb; padding: 14px; border-radius: 8px; overflow-x: auto; }
+code { background: #f3f4f6; padding: 2px 5px; border-radius: 4px; font-size: 0.92em; }
+pre code { background: none; padding: 0; color: inherit; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html">Teknik Notlar</a>
+  </header>
+  
+  <main>
+  <article>
+    <h1>Readme</h1>
+    <div class="meta">Tarih belirtilmedi </div>
+    <h1>Markdown-to-HTML Blog Oluşturucu</h1>
+<p>Frontmatter içeren Markdown (<code>.md</code>) dosyalarını ayrıştırıp statik HTML sayfalarına ve otomatik <code>index.html</code> ana sayfasına dönüştüren, hem <strong>CLI</strong> hem de <strong>CustomTkinter GUI</strong> desteği sunan modüler bir Python aracı.</p>
+<h2>Öne Çıkan Özellikler</h2>
+<ul>
+  <li><strong>Sıfır Harici Bağımlılık (Çekirdek):</strong> Frontmatter ayrıştırma (<code>title</code>, <code>date</code>, <code>tags</code>, <code>summary</code>) ve Markdown-to-HTML dönüşümü standart Python kütüphaneleriyle (<code>re</code>, <code>html</code>, <code>pathlib</code>) çalışır.</li>
+  <li><strong>Çift Kullanım Desteği:</strong> Komut satırından toplu site üretimi (<code>main.py</code>) veya arayüzden tekil dosya dönüştürme ve tarayıcı önizlemesi (<code>gui.py</code>).</li>
+  <li><strong>Temiz Mimari:</strong> Ayrıştırma/üretim mantığı (<code>generator/</code>) ile arayüz ve CLI giriş noktaları birbirinden ayrılmıştır.</li>
+  <li><strong>Birim Testleri:</strong> <code>unittest</code> tabanlı test altyapısı ile sayfa ve indeks üretimi doğrulanır.</li>
+</ul>
+<h2>Proje Yapısı</h2>
+<pre><code>md-blog-builder/
+├── generator/
+│   ├── __init__.py
+│   ├── parser.py       # Frontmatter ayrıştırma ve Markdown -&gt; HTML dönüştürücü
+│   └── builder.py      # Toplu blog üretimi ve tekil dosya render işlemleri
+├── posts/
+│   └── ilk-yazim.md    # Örnek Markdown yazısı
+├── tests/
+│   └── test_builder.py # Birim testleri
+├── gui.py              # CustomTkinter tabanlı masaüstü arayüzü
+├── main.py             # CLI giriş noktası
+└── README.md</code></pre>
+<h2>Kurulum</h2>
+<p>Depoyu klonlayıp proje dizinine geçin:</p>
+<pre><code>git clone &lt;repo-url&gt;
+cd md-blog-builder</code></pre>
+<p>Arayüzü (<code>gui.py</code>) kullanmak için <code>customtkinter</code> paketini aktif Python ortamınıza kurun:</p>
+<pre><code>python -m pip install customtkinter</code></pre>
+<h2>Kullanım</h2>
+<h3>1. CLI ile Toplu Statik Site Üretimi</h3>
+<p><code>posts/</code> klasöründeki tüm <code>.md</code> dosyalarını işleyip <code>dist/</code> altında ayrı HTML sayfaları ve <code>index.html</code> oluşturur:</p>
+<pre><code>python main.py</code></pre>
+<p>Özel giriş/çıkış klasörü ve site başlığı belirtmek için:</p>
+<pre><code>python main.py -i icerik -o cikti --title &quot;Kişisel Blog&quot;</code></pre>
+<h3>2. Arayüz (GUI) ile Tekil Dosya Dönüştürme</h3>
+<p>Tek bir <code>.md</code> dosyasını seçmek, üretilen HTML kodunu incelemek ve tarayıcıda açmak için:</p>
+<pre><code>python gui.py</code></pre>
+<h2>Örnek Yazı Formatı</h2>
+<pre><code>---
+title: Örnek Yazı Başlığı
+date: 2026-12-14
+tags: [python, markdown, html]
+summary: Yazının kısa özeti.
+---
+
+# Başlık
+
+**Kalın** ve *italik* metinler, `satır içi kod` ve listeler desteklenir.</code></pre>
+<h2>Testleri Çalıştırma</h2>
+<pre><code>python -m unittest discover -s tests -v</code></pre>
+  </article>
+  </main>
+</body>
+</html>
